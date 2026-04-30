@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* More Vibrant Cottagecore Palette */
+    --color-bg: #FFF9F7;      /* Warm white */
+    --color-surface: #FFF0EC;
+    --color-surface-2: #FFE8E0;
+    
+    --color-rose: #FF6B8B;      /* Vibrant Pink */
+    --color-rose-deep: #E65070; /* Darker Pink */
+    --color-rose-soft: #FFB3C6; /* Light Pink */
+    
+    --color-sage: #94C18D;      /* More Vibrant Sage */
+    --color-sage-deep: #5E8F58; /* Darker Sage */
+    --color-sage-soft: #C8E2C4; /* Light Sage */
+    
+    --color-text: #3D2C2C;      /* Deep Brown */
+    --color-text-soft: #7A5C5C;
+    --color-text-muted: #B89090;
+  }
+  
+  body {
+    @apply bg-bg text-text font-body antialiased selection:bg-rose-soft selection:text-text;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .pb-safe-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  }
+}
